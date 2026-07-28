@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ht1_forms_db
+    environment:
+      POSTGRES_USER: forms
+      POSTGRES_PASSWORD: forms
+      POSTGRES_DB: forms
+    ports:
+      - "55432:5432"
+    volumes:
+      - ht1_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forms -d forms"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  ht1_pgdata:
